@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for avz</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        text-transform: lowercase;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #c71585;
+        font-size: clamp(2rem, 6vw, 3rem);
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: clamp(1.1rem, 4vw, 1.3rem);
+        color: #8b005d;
+        margin-bottom: 25px;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+    }
+
+    .buttons {
+        position: relative;
+        height: 90px;
+    }
+
+    button {
+        padding: 14px 30px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 8px;
+        transition: 0.2s;
+    }
+
+    #yes {
+        background-color: #ff1493;
+        color: white;
+    }
+
+    #no {
+        background-color: #fff;
+        color: #ff1493;
+        position: absolute;
+        left: 60%;
+        top: 0;
+    }
+
+    /* balloons */
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 50px;
+        height: 70px;
+        background: pink;
+        border-radius: 50%;
+        animation: float 9s infinite ease-in;
+        opacity: 0.7;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        width: 2px;
+        height: 50px;
+        background: #555;
+        left: 50%;
+        top: 70px;
+    }
+
+    @keyframes float {
+        to { transform: translateY(-120vh); }
+    }
+
+    /* heart rain */
+    .heart {
+        position: fixed;
+        top: -20px;
+        font-size: 20px;
+        animation: fall linear forwards;
+        z-index: 1;
+        opacity: 0.8;
+        color: #ff1493;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .buttons {
+            height: 130px;
+        }
+
+        #no {
+            left: 50%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>avz</h1>
+    <p>will you be my valentine?</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">yes</button>
+        <button id="no">no</button>
+    </div>
+</div>
+
+<!-- balloons -->
+<div class="balloon" style="left:10%; animation-delay:0s;"></div>
+<div class="balloon" style="left:30%; animation-delay:2s;"></div>
+<div class="balloon" style="left:50%; animation-delay:4s;"></div>
+<div class="balloon" style="left:70%; animation-delay:1s;"></div>
+<div class="balloon" style="left:90%; animation-delay:3s;"></div>
+
+<script>
+    const noButton = document.getElementById("no");
+
+    function moveNoButton() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noButton.style.left = x + "px";
+        noButton.style.top = y + "px";
+    }
+
+    noButton.addEventListener("mouseover", moveNoButton);
+    noButton.addEventListener("touchstart", moveNoButton);
+
+    function yesClicked() {
+        document.body.innerHTML = `
+            <div style="
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+                height:100vh;
+                background:linear-gradient(135deg, #ff69b4, #ffc0cb);
+                color:white;
+                font-family:'Segoe UI', sans-serif;
+                text-align:center;
+                padding:20px;
+            ">
+                <h1>it was always you</h1>
+                <p style="font-size:clamp(1.2rem,4vw,1.5rem);">
+                    happy valentine’s day, avz<br>
+                    you have my heart.
+                </p>
+
+                <img 
+                    src="https://upload.wikimedia.org/wikipedia/en/1/1b/Batman_Catwoman_The_Wedding_Album.jpg"
+                    alt="batman and catwoman"
+                    style="
+                        max-width:90%;
+                        width:320px;
+                        border-radius:20px;
+                        margin-top:25px;
+                        box-shadow:0 10px 30px rgba(0,0,0,0.3);
+                    "
+                >
+            </div>
+        `;
+    }
+
+    // heart rain
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "♥";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        heart.style.fontSize = (Math.random() * 14 + 16) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+</script>
+
+</body>
+</html>
